@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IBPS RRB Clerk Mock Test App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-wrap">
+    <header class="top-bar">
+      <div>
+        <h1 class="app-title">IBPS RRB Clerk Mock Test App</h1>
+        <p class="app-subtitle">RRB Office Assistant - Prelims &amp; Mains</p>
+      </div>
+      <span class="badge-plan" id="planStatusBadge">FREE PLAN</span>
+    </header>
+
+    <main id="screenHome">
+      <section class="banner-pro">
+        <span class="banner-tag">IBPS RRB CLERK OFFICIAL PATTERN</span>
+        <h2>Prelims (15) &amp; Mains (10) Full Mock Tests</h2>
+        <p>Prelims: Reasoning (25m, 40Q) -> Quant (20m, 40Q). Mains: 5 Sections (200Q, 200M). -0.25 negative marking. Set 1 Free in both.</p>
+        <div class="banner-btns">
+          <button class="btn btn-outline" type="button" id="quickFreePrelims">Free Prelims Set 1</button>
+          <button class="btn btn-outline" type="button" id="quickFreeMains">Free Mains Set 1</button>
+          <button class="btn btn-pro" type="button" id="openProModal">Subscribe Pro - Rs.200</button>
+        </div>
+      </section>
+
+      <section class="group-block">
+        <h3 class="group-title">Complete Mock Tests (Sectional Timers · -0.25 Negative)</h3>
+        <div class="card-stack">
+          <button class="nav-card" type="button" data-mock-type="prelims">
+            <div class="card-icon blue-box">P15</div>
+            <div class="card-body">
+              <div class="card-heading">Prelims Mock Tests (15 Sets · 80 Qs)</div>
+              <div class="card-sub">Reasoning 40Q (25m) first -> Quant 40Q (20m) next · Set 1 Free</div>
+            </div>
+            <span class="card-chev">&gt;</span>
+          </button>
+
+          <button class="nav-card" type="button" data-mock-type="mains">
+            <div class="card-icon purple-box">M10</div>
+            <div class="card-body">
+              <div class="card-heading">Mains Mock Tests (10 Sets · 200 Qs)</div>
+              <div class="card-sub">Quant (50M), Reasoning (50M), GA (40M), Eng (40M), Comp (20M) · Set 1 Free</div>
+            </div>
+            <span class="card-chev">&gt;</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="group-block">
+        <h3 class="group-title">Sectional Practice (10 Unique Sets Each)</h3>
+        <div class="card-stack">
+          <button class="nav-card" type="button" data-section="speedmath">
+            <div class="card-icon amber-box">SM</div>
+            <div class="card-body">
+              <div class="card-heading">Speed Math (10 Sets x 10 Qs)</div>
+              <div class="card-sub">100 Unique Qs - Simplification &amp; Fast Calculation</div>
+            </div>
+            <span class="card-chev">&gt;</span>
+          </button>
+
+          <button class="nav-card" type="button" data-section="numberseries">
+            <div class="card-icon peach-box">NS</div>
+            <div class="card-body">
+              <div class="card-heading">Number Series (10 Sets x 10 Qs)</div>
+              <div class="card-sub">100 Unique Qs - Missing &amp; Wrong Number Series</div>
+            </div>
+            <span class="card-chev">&gt;</span>
+          </button>
+
+          <button class="nav-card" type="button" data-section="arithmetic">
+            <div class="card-icon green-box">AR</div>
+            <div class="card-body">
+              <div class="card-heading">Arithmetic (10 Sets x 10 Qs)</div>
+              <div class="card-sub">100 Unique Qs - %, Ratio, P&amp;L, Work, SI/CI, Trains, Boats</div>
+            </div>
+            <span class="card-chev">&gt;</span>
+          </button>
+
+          <button class="nav-card" type="button" data-section="di">
+            <div class="card-icon purple-box">DI</div>
+            <div class="card-body">
+              <div class="card-heading">Data Interpretation (10 Sets x 5 Qs)</div>
+              <div class="card-sub">50 Unique Qs - Line, Bar, Table, Pie &amp; Double Bar DI</div>
+            </div>
+            <span class="card-chev">&gt;</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="selector-panel hidden" id="selectorPanel">
+        <div class="selector-head">
+          <h3 id="selectorTitle">Choose Set</h3>
+          <button class="btn-mini" type="button" id="closeSelectorPanel">Close</button>
+        </div>
+        <div class="selector-grid" id="selectorGrid"></div>
+      </section>
+    </main>
+
+    <section id="screenExam" class="hidden">
+      <div class="exam-header">
+        <button class="btn-mini" type="button" id="exitExamBtn">&lt;- Home</button>
+        <div class="exam-meta">
+          <span id="examTitleText">Section</span>
+          <span id="examCountText">Q 1 / 40</span>
+        </div>
+        <div class="exam-timer" id="examTimerText">25:00</div>
+      </div>
+
+      <div class="section-switch-bar hidden" id="sectionSwitchBar"></div>
+      <div class="di-box hidden" id="diPanel"></div>
+      <div class="q-panel" id="questionPanel"></div>
+
+      <div class="exam-controls" id="examControls">
+        <button class="btn btn-neutral" type="button" id="prevQuestionBtn">Previous</button>
+        <button class="btn btn-blue" type="button" id="nextQuestionBtn">Next</button>
+        <button class="btn btn-blue hidden" type="button" id="nextSectionBtn">Next Section</button>
+        <button class="btn btn-green hidden" type="button" id="submitExamBtn">Submit Test</button>
+      </div>
+
+      <div class="summary-panel hidden" id="summaryPanel"></div>
+    </section>
+  </div>
+
+  <div class="modal-overlay hidden" id="proModal">
+    <div class="modal-box">
+      <h3>Pro Subscription - Rs.200</h3>
+      <p>Prelims Set 1 and Mains Set 1 are free. Subscribe to Pro to unlock Prelims Sets 2-15 and Mains Sets 2-10.</p>
+      <div class="modal-btns">
+        <button class="btn btn-neutral" type="button" id="cancelProBtn">Close</button>
+        <button class="btn btn-pro" type="button" id="confirmProBtn">Subscribe Pro</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="questions_speedmath.js"></script>
+  <script src="questions_numberseries.js"></script>
+  <script src="questions_arithmetic.js"></script>
+  <script src="questions_di.js"></script>
+  <script src="mocks_paid.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
